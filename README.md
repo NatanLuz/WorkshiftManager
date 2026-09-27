@@ -84,17 +84,6 @@ pip install -r requirements.txt
 python -m app.main
 ```
 
-### Verificação funcional
-
-Após iniciar a aplicação, o fluxo principal pode ser verificado com o seguinte checklist:
-
-1. Cadastrar colaboradores com diferentes turnos;
-2. gerar uma escala semanal;
-3. gerar uma escala mensal;
-4. aplicar o filtro por turno;
-5. exportar uma escala para Excel;
-6. importar dados de uma versão anterior.
-
 ## 📂 Estrutura do projeto
 
 A aplicação separa a interface gráfica, os modelos, as regras de negócio e a persistência de dados:
