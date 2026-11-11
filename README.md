@@ -1,69 +1,69 @@
-# Workshift Manager — Gerador de Escalas de Trabalho
+# Workshift Manager — Work Schedule Generator
 
-## 📖 Sobre o projeto
+## 📖 About the project
 
-O **Workshift Manager** é uma aplicação desktop desenvolvida em Python, com interface gráfica em Tkinter e persistência local em SQLite. Seu objetivo é automatizar a criação e o gerenciamento de escalas de trabalho semanais e mensais, facilitando a organização dos colaboradores e reduzindo processos manuais.
+**Workshift Manager** is a desktop application developed in Python, with a graphical interface built with Tkinter and local persistence using SQLite. Its goal is to automate the creation and management of weekly and monthly work schedules, making it easier to organize employees and reduce manual processes.
 
-A geração das escalas utiliza regras determinísticas: considera o turno, os dias de folga e o período selecionado, sem empregar aleatoriedade. Dessa forma, os mesmos dados de entrada produzem resultados consistentes e previsíveis.
+Schedule generation uses deterministic rules: it considers the shift, days off, and selected period without using randomness. Therefore, the same input data produces consistent and predictable results.
 
-O projeto possui uma arquitetura com responsabilidades separadas entre interface, regras de negócio, modelos e acesso aos dados. Como os dados permanecem armazenados localmente e não há integração com APIs externas, a aplicação não expõe informações por meio de serviços remotos.
+The project has an architecture with separate responsibilities for the interface, business rules, models, and data access. Since data remains stored locally and there is no integration with external APIs, the application does not expose information through remote services.
 
-## ✨ Funcionalidades
+## ✨ Features
 
-### Gestão de colaboradores
+### Employee management
 
-- Cadastro de colaboradores com nome, cargo, turno, dias de folga e status;
-- edição e exclusão de colaboradores;
-- definição dos turnos Manhã e Tarde;
-- configuração dos dias de folga;
-- ativação e desativação de colaboradores.
+- Employee registration with name, position, shift, days off, and status;
+- employee editing and deletion;
+- Morning and Afternoon shift definition;
+- days-off configuration;
+- employee activation and deactivation.
 
-### Geração e visualização de escalas
+### Schedule generation and viewing
 
-- Geração automática de escalas semanais ou mensais;
-- seleção do período por data inicial no formato `DD/MM/AAAA`;
-- aplicação automática dos dias de folga;
-- distribuição determinística, sem aleatoriedade;
-- organização das escalas por dia;
-- filtro por turno;
-- exibição em tabela com TreeView;
-- destaque visual dos turnos.
+- Automatic generation of weekly or monthly schedules;
+- period selection by start date in `DD/MM/YYYY` format;
+- automatic application of days off;
+- deterministic distribution without randomness;
+- schedule organization by day;
+- shift filtering;
+- table display using TreeView;
+- visual highlighting of shifts.
 
-### Importação e exportação
+### Import and export
 
-- Exportação das escalas para Excel (`.xlsx`);
-- importação de dados da versão anterior (v1);
-- normalização automática dos dados legados importados.
+- Schedule export to Excel (`.xlsx`);
+- data import from the previous version (v1);
+- automatic normalization of imported legacy data.
 
 ## 🖼️ Screenshots
 
-### Cadastro de colaboradores
+### Employee registration
 
-![Tela de cadastro de colaboradores](https://i.postimg.cc/ZKrMmcWv/Projeto-Pythontabelafolgamercado2.png)
+![Employee registration screen](https://i.postimg.cc/ZKrMmcWv/Projeto-Pythontabelafolgamercado2.png)
 
-### Geração de escala semanal
+### Weekly schedule generation
 
-![Tela de geração da escala semanal](https://i.postimg.cc/vBNv71c8/Projeto-Pythontabelafolgamercado.png)
+![Weekly schedule generation screen](https://i.postimg.cc/vBNv71c8/Projeto-Pythontabelafolgamercado.png)
 
-## 🚀 Tecnologias
+## 🚀 Technologies
 
 - Python 3.x;
-- Tkinter para a interface gráfica;
-- SQLite e o módulo nativo `sqlite3` para persistência local;
-- Pandas para manipulação de dados;
-- OpenPyXL para geração de arquivos Excel.
+- Tkinter for the graphical interface;
+- SQLite and the built-in `sqlite3` module for local persistence;
+- Pandas for data manipulation;
+- OpenPyXL for generating Excel files.
 
-## ⚙️ Como executar
+## ⚙️ How to run
 
-### Pré-requisitos
+### Prerequisites
 
-- Python 3.x instalado;
-- terminal PowerShell;
-- código-fonte do projeto disponível localmente.
+- Python 3.x installed;
+- PowerShell terminal;
+- project source code available locally.
 
-### Criar o ambiente virtual
+### Create the virtual environment
 
-No diretório que contém o projeto, execute:
+From the directory containing the project, run:
 
 ```powershell
 cd workshift-manager
@@ -72,21 +72,21 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-### Instalar as dependências
+### Install the dependencies
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-### Executar a aplicação
+### Run the application
 
 ```powershell
 python -m app.main
 ```
 
-## 📂 Estrutura do projeto
+## 📂 Project structure
 
-A aplicação separa a interface gráfica, os modelos, as regras de negócio e a persistência de dados:
+The application separates the graphical interface, models, business rules, and data persistence:
 
 ```text
 workshift-manager/
@@ -103,29 +103,23 @@ workshift-manager/
 └── requirements.txt
 ```
 
-- `app/main.py`: ponto de entrada da aplicação;
-- `app/ui.py`: interface gráfica e interação com o usuário;
-- `app/models.py`: representação das entidades;
-- `app/services.py`: regras de negócio, geração das escalas, exportação e importação;
-- `app/database.py`: operações de persistência em SQLite;
-- `data/database.db`: banco de dados local;
-- `assets/`: recursos utilizados pela aplicação;
-- `requirements.txt`: dependências necessárias para execução.
+- `app/main.py`: application entry point;
+- `app/ui.py`: graphical interface and user interaction;
+- `app/models.py`: entity representation;
+- `app/services.py`: business rules, schedule generation, export, and import;
+- `app/database.py`: SQLite persistence operations;
+- `data/database.db`: local database;
+- `assets/`: resources used by the application;
+- `requirements.txt`: dependencies required to run the application.
 
-## 🌐 Deploy
-
-O Workshift Manager é uma aplicação desktop e, portanto, não possui deploy web. O projeto deve ser instalado e executado localmente após a criação do ambiente virtual e a instalação das dependências indicadas em `requirements.txt`.
-
-Os dados são mantidos no banco SQLite local, sem necessidade de configurar um servidor de banco de dados ou serviço externo.
-
-## 👤 Autor
+## 👤 Author
 
 **Natan Da Luz**
 
 - LinkedIn: [linkedin.com/in/natandaluz](https://www.linkedin.com/in/natandaluz/)
-- Portfólio: [portfolionatan.vercel.app](https://portfolionatan.vercel.app/)
+- Portfolio: [portfolionatan.vercel.app](https://portfolionatan.vercel.app/)
 - E-mail: [natandaluz01@gmail.com](mailto:natandaluz01@gmail.com)
 
-## 📄 Licença
+## 📄 License
 
-Este projeto está sem uma licença definida no momento.
+This project does not currently have a defined license.
