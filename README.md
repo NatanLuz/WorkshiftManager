@@ -1,6 +1,6 @@
 # Workshift Manager — Work Schedule Generator
 
-## 📖 About the project
+## About the project
 
 **Workshift Manager** is a desktop application developed in Python, with a graphical interface built with Tkinter and local persistence using SQLite. Its goal is to automate the creation and management of weekly and monthly work schedules, making it easier to organize employees and reduce manual processes.
 
