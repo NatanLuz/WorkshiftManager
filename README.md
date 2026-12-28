@@ -1,41 +1,75 @@
-# Workshift Manager — Work Schedule Generator
+# Workshift Manager | Escalas de trabalho em Python
 
-## About the project
+[Português](#português) · [English](#english) · [Screenshots](#screenshots)
 
-**Workshift Manager** is a desktop application developed in Python, with a graphical interface built with Tkinter and local persistence using SQLite. Its goal is to automate the creation and management of weekly and monthly work schedules, making it easier to organize employees and reduce manual processes.
+**Python · SQLite · Pandas · OpenPyXL · Tkinter**
 
-Schedule generation uses deterministic rules: it considers the shift, days off, and selected period without using randomness. Therefore, the same input data produces consistent and predictable results.
+## Português
 
-The project has an architecture with separate responsibilities for the interface, business rules, models, and data access. Since data remains stored locally and there is no integration with external APIs, the application does not expose information through remote services.
+Desenvolvi esta aplicação desktop para a gerência de um supermercado que precisava montar escalas semanais e mensais. A equipe cadastra cada pessoa uma vez, informa seu turno e suas folgas fixas e gera a escala do período para exportar em Excel. A aplicação funciona localmente.
 
-## ✨ Features
+### Como a escala é calculada
 
-### Employee management
+- **Semanal** gera sete dias consecutivos a partir da data informada, mesmo quando a semana atravessa o fim do ano.
+- **Mensal** usa o mês inteiro da data escolhida, inclusive 29 de fevereiro em anos bissextos.
+- Para cada dia, o sistema inclui quem está ativo e não tem folga naquele dia da semana. Mantém o turno cadastrado (Manhã ou Tarde). O filtro de turno é aplicado antes da exibição e da gravação.
+- A geração segue regras fixas. A gerência continua responsável por verificar a cobertura de cada turno e ajustar o quadro de pessoas.
 
-- Employee registration with name, position, shift, days off, and status;
-- employee editing and deletion;
-- Morning and Afternoon shift definition;
-- days-off configuration;
-- employee activation and deactivation.
+### Executar no Windows
 
-### Schedule generation and viewing
+Instale Git e Python com Tkinter. No PowerShell, execute os comandos da seção [Instalação / Setup](#setup). Na primeira execução, o aplicativo cria o banco local em `data/database.db`.
 
-- Automatic generation of weekly or monthly schedules;
-- period selection by start date in `DD/MM/YYYY` format;
-- automatic application of days off;
-- deterministic distribution without randomness;
-- schedule organization by day;
-- shift filtering;
-- table display using TreeView;
-- visual highlighting of shifts.
+### Teste manual com dados fictícios
 
-### Import and export
+Use uma instalação de teste com banco vazio. Cadastre as duas pessoas abaixo ou importe uma planilha Excel da versão anterior com estes cabeçalhos.
 
-- Schedule export to Excel (`.xlsx`);
-- data import from the previous version (v1);
-- automatic normalization of imported legacy data.
+| Nome | Cargo | Turno | Folga Fixa |
+|---|---|---|---|
+| Ana | Caixa | Manhã | domingo |
+| Bruno | Caixa | Tarde | segunda |
 
-## 🖼️ Screenshots
+1. Selecione **Semanal**, **Todos** e a data **28/12/2026**.
+2. Gere a escala. Em 28/12 aparece apenas Ana. Em 03/01/2027 aparece apenas Bruno. Nos outros cinco dias aparecem os dois.
+3. Exporte para `.xlsx`. Espere **12 linhas de dados** com as colunas Data, Nome, Cargo e Turno.
+4. Para testar um mês bissexto, selecione **Mensal** e **01/02/2024**. Com os mesmos cadastros, o resultado esperado é **50 linhas**.
+
+### Limitações e cuidados
+
+- Cada geração acrescenta registros ao SQLite. Repetir a geração com os mesmos dados reproduz a escala e pode duplicar registros no banco. A exportação usa a tabela exibida na tela.
+- A importação cria cadastros ativos. Revise os dados antes de importar novamente. Em **Folga Fixa**, separe os dias por vírgula ou barra. O turno legado Noite é convertido em Tarde.
+- Mantenha bancos de dados e planilhas reais fora do repositório. Use dados fictícios em demonstrações.
+
+## English
+
+I built this local desktop application for a supermarket manager who needed weekly and monthly staff schedules. It uses each active employee's assigned shift and recurring days off to generate a roster and export it to Excel.
+
+**Scheduling rules.** Weekly mode covers seven consecutive days starting on the selected date. Monthly mode covers the entire calendar month. The shift filter applies before display and storage. The manager reviews staffing coverage. The application does not balance shifts automatically.
+
+**Try it.** Install Git and Python with Tkinter, then run the PowerShell commands below. The first launch creates `data/database.db`. With a fresh test database, enter the two fictional employees in the table above or import them from an Excel workbook. Select **Semanal**, **Todos** and **28/12/2026**. The exported workbook should contain 12 data rows through 3 January 2027. For **Mensal** and **01/02/2024**, expect 50 rows.
+
+**Limitations.** Each run appends rows to SQLite. Repeating a run can duplicate stored entries even when the displayed roster is identical. Excel exports use the current view. Legacy imports create active employees and map night shifts to afternoon shifts. Keep employee records and private workbooks out of version control.
+
+## Setup
+
+```powershell
+git clone https://github.com/NatanLuz/WorkshiftManager.git
+cd WorkshiftManager
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m app.main
+```
+
+## Arquitetura / Architecture
+
+| Código / Code | Responsabilidade | Responsibility |
+|---|---|---|
+| [main.py](app/main.py) | Inicialização e normalização de turnos | Startup and shift normalization |
+| [ui.py](app/ui.py) | Cadastro, filtros e visualização | Tkinter forms, filters and roster view |
+| [services.py](app/services.py) | Regras de escala, importação e exportação | Scheduling rules and Excel I/O |
+| [models.py](app/models.py) | Colaboradores e registros de escala | Employee and schedule data classes |
+| [database.py](app/database.py) | Conexão e tabelas SQLite | SQLite connection and schema |
+
+## Screenshots
 
 ### Employee registration
 
@@ -44,73 +78,6 @@ The project has an architecture with separate responsibilities for the interface
 ### Weekly schedule generation
 
 ![Weekly schedule generation screen](https://i.postimg.cc/vBNv71c8/Projeto-Pythontabelafolgamercado.png)
-
-## 🚀 Technologies
-
-- Python 3.x;
-- Tkinter for the graphical interface;
-- SQLite and the built-in `sqlite3` module for local persistence;
-- Pandas for data manipulation;
-- OpenPyXL for generating Excel files.
-
-## ⚙️ How to run
-
-### Prerequisites
-
-- Python 3.x installed;
-- PowerShell terminal;
-- project source code available locally.
-
-### Create the virtual environment
-
-From the directory containing the project, run:
-
-```powershell
-cd workshift-manager
-
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-### Install the dependencies
-
-```powershell
-pip install -r requirements.txt
-```
-
-### Run the application
-
-```powershell
-python -m app.main
-```
-
-## 📂 Project structure
-
-The application separates the graphical interface, models, business rules, and data persistence:
-
-```text
-workshift-manager/
-├── app/
-│   ├── main.py
-│   ├── ui.py
-│   ├── models.py
-│   ├── services.py
-│   └── database.py
-├── data/
-│   └── database.db
-├── assets/
-├── README.md
-└── requirements.txt
-```
-
-- `app/main.py`: application entry point;
-- `app/ui.py`: graphical interface and user interaction;
-- `app/models.py`: entity representation;
-- `app/services.py`: business rules, schedule generation, export, and import;
-- `app/database.py`: SQLite persistence operations;
-- `data/database.db`: local database;
-- `assets/`: resources used by the application;
-- `requirements.txt`: dependencies required to run the application.
 
 ## 👤 Author
 
